@@ -1,16 +1,30 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        base: "var(--bg)",
+        surface: "var(--surface)",
+        "surface-hi": "var(--surface-hi)",
+        hairline: "var(--hairline)",
+        gold: {
+          DEFAULT: "var(--gold)",
+          hi: "var(--gold-hi)",
+          muted: "var(--gold-muted)",
+        },
+        ink: {
+          DEFAULT: "var(--ink)",
+          2: "var(--ink-2)",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        display: "-0.03em",
       },
     },
   },
