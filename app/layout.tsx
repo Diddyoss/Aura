@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "Aurum",
   description: "Personal numerology, zodiac and tarot — obsidian & gold.",
   manifest: "/manifest.webmanifest",
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   appleWebApp: { capable: true, title: "Aurum", statusBarStyle: "black-translucent" },
 };
 
