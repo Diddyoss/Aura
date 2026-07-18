@@ -11,7 +11,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Skeleton from "@/components/Skeleton";
 
 export default function CompatibilityPage() {
-  const { chart, hydrated } = useProfile();
+  const { chart, userId, hydrated } = useProfile();
   const [theirDob, setTheirDob] = useState("");
   const [narrative, setNarrative] = useState<CompatibilityNarrative | null>(null);
   const [narrativePending, setNarrativePending] = useState(false);
@@ -36,6 +36,7 @@ export default function CompatibilityPage() {
     let cancelled = false;
     const t = setTimeout(() => {
       aiFetch<CompatibilityNarrative>("/api/ai/compatibility-narrative", {
+        userId: userId ?? undefined,
         yourDob: chart.dob,
         theirDob,
         profiles: { you: result.a, them: result.b },

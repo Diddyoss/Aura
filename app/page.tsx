@@ -37,6 +37,7 @@ export default function HomePage() {
     if (!chart || !computed || !today) return;
     let cancelled = false;
     aiFetch<DailyReport>("/api/ai/daily-report", {
+      userId: userId ?? undefined,
       chart,
       date: today,
       personalDay: computed.day,

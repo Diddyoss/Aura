@@ -8,7 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import { calcBySlug } from "@/lib/calculators";
 import { toIsoDate } from "@/lib/types";
 import { useProfile } from "@/store/profile";
-import { CalculatorInsight, aiFetch } from "@/lib/client/ai";
+import { BrandEnergyInsight, CalculatorInsight, aiFetch } from "@/lib/client/ai";
 import Skeleton from "@/components/Skeleton";
 
 function defaultInput(kind: string, dob: string | undefined): string {
@@ -28,7 +28,7 @@ function defaultInput(kind: string, dob: string | undefined): string {
 export default function CalculatorPage() {
   const { slug } = useParams<{ slug: string }>();
   const calc = calcBySlug(slug);
-  const { chart, hydrated } = useProfile();
+  const { chart, userId, hydrated } = useProfile();
   const [input, setInput] = useState<string | null>(null);
   const [insight, setInsight] = useState<string | null>(null);
   const [insightPending, setInsightPending] = useState(false);
@@ -70,12 +70,24 @@ export default function CalculatorPage() {
     setInsightPending(true);
     let cancelled = false;
     const t = setTimeout(() => {
-      aiFetch<CalculatorInsight>("/api/ai/calculator-insight", {
-        calcType: calc.slug,
-        result: result.aiPayload,
-      }).then((r) => {
+      // Brand energy has its own richer route; everything else shares one.
+      const req =
+        calc.slug === "brand-energy"
+          ? aiFetch<BrandEnergyInsight>("/api/ai/brand-energy", {
+              userId: userId ?? undefined,
+              ...result.aiPayload,
+              type: undefined,
+            }).then((r) =>
+              r ? [r.why, r.stylingTips, r.timingTips].filter(Boolean).join(" ") : null,
+            )
+          : aiFetch<CalculatorInsight>("/api/ai/calculator-insight", {
+              userId: userId ?? undefined,
+              calcType: calc.slug,
+              result: result.aiPayload,
+            }).then((r) => r?.insight ?? null);
+      req.then((text) => {
         if (!cancelled) {
-          setInsight(r?.insight ?? null);
+          setInsight(text);
           setInsightPending(false);
         }
       });
