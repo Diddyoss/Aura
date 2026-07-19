@@ -158,8 +158,10 @@ export default function HomePage() {
 
 function QuickMatch({ dob }: { dob: string }) {
   const [other, setOther] = useState("");
-  const valid = /^\d{4}-\d{2}-\d{2}$/.test(other);
-  const result = valid ? scoreFromDobs(dob, other) : null;
+  const result = useMemo(
+    () => (/^\d{4}-\d{2}-\d{2}$/.test(other) ? scoreFromDobs(dob, other) : null),
+    [dob, other],
+  );
 
   return (
     <div className="rounded-xl border border-hairline bg-surface p-5">

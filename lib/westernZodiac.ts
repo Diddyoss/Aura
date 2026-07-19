@@ -11,7 +11,7 @@ interface SignDef {
   to: [number, number];
 }
 
-export const SIGNS: SignDef[] = [
+const SIGNS: SignDef[] = [
   { sign: "Aries", element: "fire", modality: "cardinal", rulingPlanet: "Mars", from: [3, 21], to: [4, 19] },
   { sign: "Taurus", element: "earth", modality: "fixed", rulingPlanet: "Venus", from: [4, 20], to: [5, 20] },
   { sign: "Gemini", element: "air", modality: "mutable", rulingPlanet: "Mercury", from: [5, 21], to: [6, 20] },

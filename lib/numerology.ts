@@ -1,6 +1,6 @@
 import { IsoDate, NumerologyChart, parseIsoDate } from "./types";
 
-export const MASTER_NUMBERS = [11, 22, 33] as const;
+const MASTER_NUMBERS = [11, 22, 33] as const;
 
 /** Pythagorean letter values: A=1..I=9, J=1..R=9, S=1..Z=8. */
 export function letterValue(ch: string): number {

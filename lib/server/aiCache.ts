@@ -21,7 +21,7 @@ export async function setCache(key: string, kind: string, payload: unknown): Pro
   await admin.from("ai_cache").upsert({ key, kind, payload });
 }
 
-export const DAILY_LIMIT = 20;
+const DAILY_LIMIT = 20;
 
 /** Returns true when the user may make another AI request today (20/day). */
 export async function rateLimit(userId: string, date: string): Promise<boolean> {

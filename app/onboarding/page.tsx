@@ -4,8 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
-import { computeChart } from "@/lib/chart";
-import { getSupabase } from "@/lib/supabaseBrowser";
 import { useProfile } from "@/store/profile";
 
 const steps = ["name", "dob", "time"] as const;
@@ -29,6 +27,12 @@ export default function OnboardingPage() {
 
   const finish = async () => {
     setBusy(true);
+    // Loaded on demand: the chart engines (incl. the large lunar-calendar
+    // library) and Supabase client are only needed once the user submits.
+    const [{ computeChart }, { getSupabase }] = await Promise.all([
+      import("@/lib/chart"),
+      import("@/lib/supabaseBrowser"),
+    ]);
     const chart = computeChart(name.trim(), dob, time || null);
 
     // Anonymous auth gives a stable user id; fall back to a local random id

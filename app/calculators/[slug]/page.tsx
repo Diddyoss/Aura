@@ -15,7 +15,7 @@ function defaultInput(kind: string, dob: string | undefined): string {
   const now = new Date();
   switch (kind) {
     case "date":
-      return kind === "date" && dob ? dob : toIsoDate(now);
+      return dob || toIsoDate(now);
     case "month":
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     case "year":

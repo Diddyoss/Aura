@@ -5,7 +5,7 @@ const PRIMARY_MODEL = () => process.env.OPENROUTER_MODEL || "google/gemini-3-fla
 const FALLBACK_MODEL = "deepseek/deepseek-chat";
 
 /** Strip ```json fences the model may wrap around its output. */
-export function stripFences(text: string): string {
+function stripFences(text: string): string {
   return text
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
