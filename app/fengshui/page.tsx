@@ -72,6 +72,7 @@ export default function FengShuiPage() {
                 {(["yang", "yin"] as const).map((f) => (
                   <button
                     key={f}
+                    aria-pressed={formula === f}
                     onClick={() => setFormula(f)}
                     className={`min-h-[34px] rounded-full px-3 text-xs capitalize transition-colors ${
                       formula === f ? "bg-gold-muted/20 text-gold" : "text-ink-2"

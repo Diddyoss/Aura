@@ -28,7 +28,7 @@ describe("kuaProfile (lunar new year boundaries)", () => {
     const p = kuaProfile("1990-06-15", "yang"); // kua 1 = Kan
     expect(p).toMatchObject({ trigram: "Kan", element: "water", group: "east" });
     expect(p.auspicious).toEqual(["SE", "E", "S", "N"]);
-    expect(p.inauspicious.sort()).toEqual(["NE", "NW", "SW", "W"].sort());
+    expect([...p.inauspicious].sort()).toEqual(["NE", "NW", "SW", "W"].sort());
     expect([...p.auspicious, ...p.inauspicious]).toHaveLength(8);
   });
   it("assigns west-group profiles", () => {

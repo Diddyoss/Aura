@@ -33,7 +33,7 @@ const TRIGRAMS: Record<number, TrigramDef> = {
 
 const ALL_DIRECTIONS: Direction[] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
-/** Supportive palette per element, per the productive-cycle convention. */
+/** Signature palette for each element. */
 export const ELEMENT_COLORS: Record<ChineseElement, string[]> = {
   wood: ["Green", "Teal"],
   fire: ["Crimson", "Burnt orange"],
@@ -115,7 +115,8 @@ export interface FourPillars {
  */
 export function fourPillars(dob: IsoDate, birthTime: string | null): FourPillars {
   const { year, month, day } = parseIsoDate(dob);
-  const time = birthTime ? /^(\d{2}):(\d{2})$/.exec(birthTime) : null;
+  // Accepts "HH:MM" and "HH:MM:SS" (Postgres time serialization), range-checked.
+  const time = birthTime ? /^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/.exec(birthTime) : null;
   const solar = Solar.fromYmdHms(year, month, day, time ? +time[1] : 0, time ? +time[2] : 0, 0);
   const ec = solar.getLunar().getEightChar();
   const pillar = (gan: string, zhi: string): Pillar => ({

@@ -56,10 +56,5 @@ export function zhiAnimal(zhi: string): string {
 export function chineseSign(dob: IsoDate): ChineseSign {
   const { year, month, day } = parseIsoDate(dob);
   const lunar = Solar.fromYmd(year, month, day).getLunar();
-  const gan = lunar.getYearGan();
-  const zhi = lunar.getYearZhi();
-  const animal = ZHI_ANIMALS[zhi];
-  const info = GAN_INFO[gan];
-  if (!animal || !info) throw new Error(`Unexpected ganzhi ${gan}${zhi} for ${dob}`);
-  return { animal, element: info.element, yinYang: info.yinYang };
+  return { animal: zhiAnimal(lunar.getYearZhi()), ...ganInfo(lunar.getYearGan()) };
 }
