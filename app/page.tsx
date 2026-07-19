@@ -181,11 +181,9 @@ function QuickMatch({ dob }: { dob: string }) {
           )}
         </div>
       </div>
-      {result && (
-        <Link href="/compatibility" className="mt-3 inline-flex items-center gap-1 text-xs text-gold-muted hover:text-gold">
-          Full report <ArrowRight size={12} strokeWidth={1.5} />
-        </Link>
-      )}
+      <Link href="/compatibility" className="mt-3 inline-flex items-center gap-1 text-xs text-gold-muted hover:text-gold">
+        Full report <ArrowRight size={12} strokeWidth={1.5} />
+      </Link>
     </div>
   );
 }

@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Grid3x3, Heart, Moon, User } from "lucide-react";
+import { Compass, Grid3x3, Moon, User, Wind } from "lucide-react";
 
+// Match (/compatibility) is intentionally absent to keep the bar at five
+// items — it stays reachable from the home page's Quick match card.
 const ITEMS = [
   { href: "/", label: "Today", Icon: Moon },
   { href: "/calculators", label: "Oracle", Icon: Grid3x3 },
-  { href: "/compatibility", label: "Match", Icon: Heart },
+  { href: "/fengshui", label: "Feng Shui", Icon: Wind },
   { href: "/discover", label: "Discover", Icon: Compass },
   { href: "/profile", label: "Chart", Icon: User },
 ];

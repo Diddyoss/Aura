@@ -33,6 +33,20 @@ const GAN_INFO: Record<string, { element: ChineseElement; yinYang: "yin" | "yang
 
 export const ANIMALS = Object.values(ZHI_ANIMALS);
 
+/** Element + polarity for a heavenly stem (gan). */
+export function ganInfo(gan: string): { element: ChineseElement; yinYang: "yin" | "yang" } {
+  const info = GAN_INFO[gan];
+  if (!info) throw new Error(`Unknown heavenly stem: ${gan}`);
+  return info;
+}
+
+/** Zodiac animal for an earthly branch (zhi). */
+export function zhiAnimal(zhi: string): string {
+  const animal = ZHI_ANIMALS[zhi];
+  if (!animal) throw new Error(`Unknown earthly branch: ${zhi}`);
+  return animal;
+}
+
 /**
  * Chinese zodiac sign for a solar (Gregorian) birth date, using lunar new year
  * boundaries — lunar-javascript's non-"Exact" year getters roll over at the
